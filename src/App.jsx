@@ -22,7 +22,10 @@ import { ReportEmergency } from './pages/citizen/ReportEmergency';
 import { TrackEmergency } from './pages/citizen/TrackEmergency';
 import { History } from './pages/citizen/History';
 import { Support } from './pages/citizen/Support';
-import { VolunteerPlaceholder } from './pages/volunteer/MinimalPlaceholder';
+import { VolunteerDashboard } from './pages/volunteer/VolunteerDashboard';
+import { VolunteerAvailability } from './pages/volunteer/VolunteerAvailability';
+import { VolunteerProfile } from './pages/volunteer/VolunteerProfile';
+import { VolunteerHistory } from './pages/volunteer/VolunteerHistory';
 import { CoordinatorPlaceholder } from './pages/coordinator/MinimalPlaceholder';
 import { AdminPlaceholder } from './pages/admin/MinimalPlaceholder';
 
@@ -120,7 +123,7 @@ export function AppRoutes() {
         path="/volunteer/dashboard"
         element={
           <ProtectedRoute allowedRoles={[ROLES.VOLUNTEER]}>
-            <VolunteerPlaceholder sectionTitle="Volunteer assignments" />
+            <VolunteerDashboard />
           </ProtectedRoute>
         }
       />
@@ -128,7 +131,7 @@ export function AppRoutes() {
         path="/volunteer/availability"
         element={
           <ProtectedRoute allowedRoles={[ROLES.VOLUNTEER]}>
-            <VolunteerPlaceholder sectionTitle="Availability" />
+            <VolunteerAvailability />
           </ProtectedRoute>
         }
       />
@@ -136,7 +139,7 @@ export function AppRoutes() {
         path="/volunteer/profile"
         element={
           <ProtectedRoute allowedRoles={[ROLES.VOLUNTEER]}>
-            <VolunteerPlaceholder sectionTitle="Volunteer profile" />
+            <VolunteerProfile />
           </ProtectedRoute>
         }
       />
@@ -144,7 +147,7 @@ export function AppRoutes() {
         path="/volunteer/history"
         element={
           <ProtectedRoute allowedRoles={[ROLES.VOLUNTEER]}>
-            <VolunteerPlaceholder sectionTitle="Task history" />
+            <VolunteerHistory />
           </ProtectedRoute>
         }
       />

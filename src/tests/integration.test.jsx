@@ -115,10 +115,11 @@ describe('Phase 4 Integration', () => {
     expect(screen.getByText('V')).toBeInTheDocument();
   });
 
-  it('wires Volunteer, Coordinator, and Admin placeholder consoles to role-scoped services', async () => {
+  it('wires Volunteer console and Coordinator/Admin placeholder consoles to role-scoped services', async () => {
     const { unmount: u1 } = renderAs('/volunteer/dashboard', VOLUNTEER);
-    const volText = await screen.findByText(/Service check OK/i);
-    expect(volText.textContent).toMatch(/Assigned tasks visible to account: 3/i);
+    await screen.findByRole('heading', { name: 'Volunteer assignments' });
+    await screen.findByText('RSQ1099');
+    expect(screen.getByText('RSQ1042')).toBeInTheDocument();
     u1();
 
     const { unmount: u2 } = renderAs('/coordinator/dashboard', COORDINATOR);
